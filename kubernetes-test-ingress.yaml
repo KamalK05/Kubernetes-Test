@@ -1,0 +1,18 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: kubernetes-test-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+spec:
+  rules:
+    - host: mykubernetestest.com
+      http:
+        paths:
+          - path: "/profile(/|$)(.*)"
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: kubernetes-test-service
+                port:
+                  number: 8080
